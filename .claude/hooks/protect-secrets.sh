@@ -45,7 +45,7 @@ case "$tool" in
       is_secret "$w" && deny "the command touches $(basename -- "$w")."
     done
     # Commands that dump every environment variable (where API keys often live).
-    grep -Eq '(^|[^[:alnum:]_])(printenv|env|set|export -p|declare -p|declare -x)([[:space:]]*$|[[:space:]]*[|>;&])' <<<"$cmd" && deny "printing every environment variable can leak keys."
-    grep -q '/proc/[^[:space:]]*/environ' <<<"$cmd" && deny "reading a process environment can leak keys." ;;
+    grep -Eq '(^|[^[:alnum:]_])(printenv|env|set|export|export -p|declare|declare -p|declare -x|typeset|typeset -x|compgen -v)([[:space:]]*$|[[:space:]]*[|>;&])' <<<"$cmd" && deny "printing every environment variable can leak keys."
+    grep -Eq '/proc/.*environ' <<<"$(tr -d '\\\"'"'"'' <<<"$cmd")" && deny "reading a process environment can leak keys." ;;
 esac
 exit 0

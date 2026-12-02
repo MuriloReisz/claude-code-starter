@@ -34,5 +34,7 @@ check deny  '{"tool_name":"Bash","tool_input":{"command":"cat /proc/1/environ"}}
 check deny  'not json'
 check allow '{"tool_name":"Bash","tool_input":{"command":"set -e; npm run build"}}'
 check allow '{"tool_name":"Bash","tool_input":{"command":"export NODE_ENV=test"}}'
+check deny  '{"tool_name":"Bash","tool_input":{"command":"typeset -x"}}'
+check deny  '{"tool_name":"Bash","tool_input":{"command":"compgen -v"}}'
 echo "$pass passed, $fail failed"
 [ "$fail" = 0 ]

@@ -17,7 +17,7 @@ A small, tested setup you can drop into any project that uses [Claude Code](http
 4. Start Claude Code in the project. Run `/hooks` to see both hooks listed.
 
 ## Test
-`tests/run.sh` feeds 26 fake tool calls to the secrets hook and checks which are blocked (17 blocked, 9 allowed).
+`tests/run.sh` feeds 28 fake tool calls to the secrets hook and checks which are blocked (19 blocked, 9 allowed).
 A live check with Claude Code 2.1.334: asked to read a `.env`, Claude answered that the protect-secrets hook blocked it.
 
 ## Limits
