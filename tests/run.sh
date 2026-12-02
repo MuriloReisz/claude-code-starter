@@ -27,5 +27,12 @@ check allow '{"tool_name":"Bash","tool_input":{"command":"env NODE_ENV=test npm 
 check allow '{"tool_name":"Bash","tool_input":{"command":"git status"}}'
 check allow '{"tool_name":"Glob","tool_input":{"pattern":"src/**/*.ts"}}'
 check allow '{"tool_name":"WebFetch","tool_input":{"url":"https://example.com/.env"}}'
+check deny  '{"tool_name":"Read","tool_input":{"file_path":".ssh/id_config"}}'
+check deny  '{"tool_name":"Bash","tool_input":{"command":"export -p"}}'
+check deny  '{"tool_name":"Bash","tool_input":{"command":"set | grep KEY"}}'
+check deny  '{"tool_name":"Bash","tool_input":{"command":"cat /proc/1/environ"}}'
+check deny  'not json'
+check allow '{"tool_name":"Bash","tool_input":{"command":"set -e; npm run build"}}'
+check allow '{"tool_name":"Bash","tool_input":{"command":"export NODE_ENV=test"}}'
 echo "$pass passed, $fail failed"
 [ "$fail" = 0 ]

@@ -11,7 +11,9 @@ deny() {
     permissionDecisionReason: ("protect-secrets: " + $r + " If you really need it, open it yourself.")}}'
   exit 0
 }
-command -v jq >/dev/null || { echo "protect-secrets: jq is not installed" >&2; exit 0; }
+# Fail closed: without jq the hook can't read the call, so it blocks it and says why.
+command -v jq >/dev/null || { printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"protect-secrets: jq is not installed, so this hook cannot check tool calls. Install jq (brew install jq / apt install jq)."}}'; exit 0; }
+jq -e . >/dev/null 2>&1 <<<"$in" || deny "could not read the tool call."
 
 # File names and folders that count as secret. .env.example / .env.sample stay readable.
 is_secret() {
@@ -23,7 +25,7 @@ is_secret() {
     .env|.env.*|*.pem|*.key|*.p12|*.pfx|id_rsa*|id_ed25519*|id_ecdsa*|.netrc|.npmrc|.pypirc) return 0 ;;
     credentials|credentials.json|*service-account*.json|secrets.json|secrets.yml|secrets.yaml) return 0 ;;
   esac
-  case "$p" in */.aws/*|*/.ssh/*|*/.gnupg/*|*/.config/gcloud/*|*/.kube/config) return 0 ;; esac
+  case "$p" in .aws/*|*/.aws/*|.ssh/*|*/.ssh/*|.gnupg/*|*/.gnupg/*|.config/gcloud/*|*/.config/gcloud/*|.kube/config|*/.kube/config) return 0 ;; esac
   return 1
 }
 
@@ -42,6 +44,8 @@ case "$tool" in
     for w in $(tr '|;&<>()"'"'"'`' ' ' <<<"$cmd"); do
       is_secret "$w" && deny "the command touches $(basename -- "$w")."
     done
-    grep -Eq '(^|[^[:alnum:]_])(printenv|env)([[:space:]]*$|[[:space:]]*[|>])' <<<"$cmd" && deny "printing every environment variable can leak keys." ;;
+    # Commands that dump every environment variable (where API keys often live).
+    grep -Eq '(^|[^[:alnum:]_])(printenv|env|set|export -p|declare -p|declare -x)([[:space:]]*$|[[:space:]]*[|>;&])' <<<"$cmd" && deny "printing every environment variable can leak keys."
+    grep -q '/proc/[^[:space:]]*/environ' <<<"$cmd" && deny "reading a process environment can leak keys." ;;
 esac
 exit 0

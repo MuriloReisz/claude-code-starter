@@ -7,6 +7,7 @@ A small, tested setup you can drop into any project that uses [Claude Code](http
 | **protect-secrets** hook | `.claude/hooks/protect-secrets.sh` | Stops Claude from reading, editing or printing `.env` files, private keys, credential JSON, `~/.ssh`, `~/.aws` and similar. Claude gets a clear "denied" reason and carries on. `.env.example` stays readable. |
 | **done-notify** hook | `.claude/hooks/done-notify.sh` | A desktop notification when Claude finishes and is waiting for you (macOS, or Linux with `notify-send`). |
 | **session-notes** skill | `.claude/skills/session-notes/SKILL.md` | `/session-notes` saves what changed, what was decided and why, open questions and the next step to `NOTES.md`, so the next session starts where this one stopped. |
+| Deny rules | `.claude/settings.json` | Claude Code's own `permissions.deny` rules for the same files, enforced by the built-in Read, Grep and Glob tools. A second layer under the hook. |
 | CLAUDE.md template | `CLAUDE.md.example` | A short project-instructions file to fill in. |
 
 ## Install
@@ -16,11 +17,11 @@ A small, tested setup you can drop into any project that uses [Claude Code](http
 4. Start Claude Code in the project. Run `/hooks` to see both hooks listed.
 
 ## Test
-`tests/run.sh` feeds 19 fake tool calls to the secrets hook and checks which are blocked (12 blocked, 7 allowed).
+`tests/run.sh` feeds 26 fake tool calls to the secrets hook and checks which are blocked (17 blocked, 9 allowed).
 A live check with Claude Code 2.1.334: asked to read a `.env`, Claude answered that the protect-secrets hook blocked it.
 
 ## Limits
-- The secrets hook is a guard rail, not a sandbox. It matches file names and words in shell commands, so a determined command can still get around it. Keep real secrets out of your repo, and add `permissions.deny` rules for anything critical.
+- The secrets hook is a guard rail, not a sandbox. It matches file names and words in shell commands, so a determined shell command can still get around it. The deny rules cover the built-in file tools; for shell commands, keep real secrets out of the repo or use Claude Code's sandbox. If `jq` is missing the hook blocks every checked call and tells you to install it.
 - The notification uses `osascript` on macOS. On Windows it falls back to a terminal bell.
 
 Made by Murilo Reis (AI & Automation Engineer, Cork). MIT licence.
