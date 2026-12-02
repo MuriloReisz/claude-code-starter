@@ -11,7 +11,7 @@ A small, tested setup you can drop into any project that uses [Claude Code](http
 | CLAUDE.md template | `CLAUDE.md.example` | A short project-instructions file to fill in. |
 
 ## Install
-1. Copy the `.claude` folder into your project (merge it if you already have one: the hooks go in the `"hooks"` object of `.claude/settings.json`).
+1. Copy the `.claude` folder into your project with `cp -rn claude-code-starter/.claude your-project/`. The `-n` never overwrites a file you already have, so if you already have `.claude/settings.json`, copy its `"hooks"` and `"permissions"` blocks across by hand.
 2. Needs `jq` (`brew install jq` or `apt install jq`).
 3. Optional: copy `CLAUDE.md.example` to `CLAUDE.md` and fill it in.
 4. Start Claude Code in the project. Run `/hooks` to see both hooks listed.

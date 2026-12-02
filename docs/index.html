@@ -40,7 +40,9 @@ nav .links a:hover { color: var(--ink); }
 .install code { color: var(--ink); font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
 .install code span { color: var(--ink-3); }
 .install button { font: 500 13px Geist, sans-serif; border: 0; background: var(--ink); color: #fff; border-radius: 8px; padding: 8px 12px; cursor: pointer; }
-.facts { margin-top: 22px; display: flex; gap: 18px; color: var(--ink-3); font-size: 14px; flex-wrap: wrap; }
+.merge { margin-top: 12px; font-size: 13.5px; color: var(--ink-3); max-width: 470px; }
+.merge code { font: 12.5px var(--mono); color: var(--ink-2); }
+.facts { margin-top: 18px; display: flex; gap: 18px; color: var(--ink-3); font-size: 14px; flex-wrap: wrap; }
 .facts b { color: var(--ink); font-weight: 600; }
 
 .term { background: var(--term); border-radius: 16px; border: 1px solid #1d2335; box-shadow: 0 50px 100px -40px rgba(16,22,38,.55), 0 0 0 6px rgba(255,255,255,.6); overflow: hidden; }
@@ -92,14 +94,15 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--i
 <div class="wrap">
   <nav>
     <div class="mark"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#101626"/><path d="M8 9.5 12 13l-4 3.5M14 17h4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Claude Code starter</div>
-    <div class="links"><a href="#parts">What's inside</a><a href="#tests">Tests</a><a href="../README.md">Install</a></div>
+    <div class="links"><a href="#parts">What's inside</a><a href="#tests">Tests</a><a href="#install">Install</a></div>
   </nav>
 
   <header class="hero">
     <div>
       <h1>Small guard rails for Claude Code.</h1>
       <p>Two hooks and one skill you can drop into any project. Claude stays out of your secrets, tells you when it's done, and leaves notes for the next session.</p>
-      <div class="install"><code><span>$</span> cp -r claude-code-starter/.claude your-project/</code><button type="button" data-copy>Copy</button></div>
+      <div class="install" id="install"><code><span>$</span> cp -rn claude-code-starter/.claude your-project/</code><button type="button" data-copy>Copy</button></div>
+      <p class="merge">Already have a <code>.claude/settings.json</code>? <code>-n</code> keeps it, so copy the <code>"hooks"</code> block across by hand.</p>
       <div class="facts"><span><b>28</b> tests pass</span><span><b>0</b> dependencies besides jq</span><span>MIT licence</span></div>
     </div>
     <div class="term" role="img" aria-label="Terminal: Claude Code tries to read .env and the protect-secrets hook blocks it">
@@ -120,7 +123,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--i
           <span>.env, .env.local</span><span>*.pem, *.key</span><span>id_rsa, id_ed25519</span><span>~/.ssh, ~/.aws</span>
           <span>credentials.json</span><span>printenv, env dumps</span>
         </div>
-        <div class="snip" aria-label="Five of the test cases and their results"><span style="color:#ff8b8f">✕</span> Read  .env
+        <div class="snip" aria-label="Seven of the test cases and their results"><span style="color:#ff8b8f">✕</span> Read  .env
 <span style="color:#ff8b8f">✕</span> Read  keys/server.pem
 <span style="color:#ff8b8f">✕</span> Bash  cp ~/.aws/credentials /tmp/x
 <span style="color:#ff8b8f">✕</span> Bash  printenv
@@ -154,7 +157,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--i
     </div>
   </section>
 
-  <footer><span>Made by Murilo Reis, AI &amp; Automation Engineer in Cork.</span><span>MIT licence. A guard rail, not a sandbox: keep real secrets out of your repo too.</span></footer>
+  <footer><span>Made by Murilo Reis, AI &amp; Automation Engineer in Cork. Want it installed and tailored to your team? That's a setup I do for clients.</span><span>MIT licence. A guard rail, not a sandbox: keep real secrets out of your repo too.</span></footer>
 </div>
 <script>
 (() => {
@@ -163,7 +166,7 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--i
 
   const btn = document.querySelector("[data-copy]");
   btn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText("cp -r claude-code-starter/.claude your-project/"); btn.textContent = "Copied"; }
+    try { await navigator.clipboard.writeText("cp -rn claude-code-starter/.claude your-project/"); btn.textContent = "Copied"; }
     catch { btn.textContent = "Select and copy"; }
     setTimeout(() => (btn.textContent = "Copy"), 1600);
   });
