@@ -1,0 +1,20 @@
+# Project instructions for Claude
+<!-- Copy to CLAUDE.md and fill in. Claude reads it at the start of every session. Keep it under ~60 lines. -->
+
+## What this project is
+One or two lines: what it does and who uses it.
+
+## How to run it
+- Install: `...`
+- Run: `...`
+- Test: `...` (run this before saying a change works)
+
+## Rules
+- Make small changes and show me the diff before big refactors.
+- Never commit or push unless I ask. Work on a branch, not main.
+- Don't add new dependencies without asking.
+- Read `NOTES.md` at the start; use the session-notes skill at the end.
+
+## Style
+- Language and framework versions: ...
+- Naming, formatting, anything Claude keeps getting wrong: ...

@@ -1,0 +1,26 @@
+# Claude Code starter: 2 hooks and 1 skill
+
+A small, tested setup you can drop into any project that uses [Claude Code](https://docs.claude.com/en/docs/claude-code).
+
+| What | File | What it does |
+|---|---|---|
+| **protect-secrets** hook | `.claude/hooks/protect-secrets.sh` | Stops Claude from reading, editing or printing `.env` files, private keys, credential JSON, `~/.ssh`, `~/.aws` and similar. Claude gets a clear "denied" reason and carries on. `.env.example` stays readable. |
+| **done-notify** hook | `.claude/hooks/done-notify.sh` | A desktop notification when Claude finishes and is waiting for you (macOS, or Linux with `notify-send`). |
+| **session-notes** skill | `.claude/skills/session-notes/SKILL.md` | `/session-notes` saves what changed, what was decided and why, open questions and the next step to `NOTES.md`, so the next session starts where this one stopped. |
+| CLAUDE.md template | `CLAUDE.md.example` | A short project-instructions file to fill in. |
+
+## Install
+1. Copy the `.claude` folder into your project (merge it if you already have one: the hooks go in the `"hooks"` object of `.claude/settings.json`).
+2. Needs `jq` (`brew install jq` or `apt install jq`).
+3. Optional: copy `CLAUDE.md.example` to `CLAUDE.md` and fill it in.
+4. Start Claude Code in the project. Run `/hooks` to see both hooks listed.
+
+## Test
+`tests/run.sh` feeds 19 fake tool calls to the secrets hook and checks which are blocked (12 blocked, 7 allowed).
+A live check with Claude Code 2.1.334: asked to read a `.env`, Claude answered that the protect-secrets hook blocked it.
+
+## Limits
+- The secrets hook is a guard rail, not a sandbox. It matches file names and words in shell commands, so a determined command can still get around it. Keep real secrets out of your repo, and add `permissions.deny` rules for anything critical.
+- The notification uses `osascript` on macOS. On Windows it falls back to a terminal bell.
+
+Made by Murilo Reis (AI & Automation Engineer, Cork). MIT licence.
