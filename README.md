@@ -26,4 +26,7 @@ A live check with Claude Code 2.1.334: asked to read a `.env`, Claude answered t
 - The secrets hook is a guard rail, not a sandbox. It matches file names and words in shell commands, so a determined shell command can still get around it. The deny rules cover the built-in file tools; for shell commands, keep real secrets out of the repo or use Claude Code's sandbox. If `jq` is missing the hook blocks every checked call and tells you to install it.
 - The notification uses `osascript` on macOS. On Windows it falls back to a terminal bell.
 
+## Want the bigger setup?
+The [Claude Power Kit](https://buy.polar.sh/polar_cl_LbxoYspZIBGsUmDfDncRpb5ulvk5nm5hQvJEb1kRby8) (€29, one-time download) is the setup I run every day: a notes vault so Claude remembers your projects, a pop-up that asks before anything costs money, a privacy wall for client repos and an overnight runner that leaves draft pull requests.
+
 Made by Murilo Reis (AI & Automation Engineer, Cork). MIT licence.
